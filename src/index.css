@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Kunduzgi ko‘rinish */
+  --bg: 238 243 251;
+  --bg2: 226 233 246;
+  --panel: 255 255 255;
+  --ink: 12 22 45;
+  --muted: 84 99 130;
+  --line: 190 203 228;
+  --accent: 0 122 204;
+  --accent2: 0 160 200;
+  --violet: 112 72 232;
+  --cell-text: 12 22 45;
+  color-scheme: light;
+}
+
+.dark {
+  /* Tungi (fazoviy) ko‘rinish */
+  --bg: 5 10 24;
+  --bg2: 9 18 40;
+  --panel: 14 26 54;
+  --ink: 226 236 255;
+  --muted: 140 160 198;
+  --line: 44 66 110;
+  --accent: 88 213 255;
+  --accent2: 64 160 255;
+  --violet: 167 139 250;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-bg font-sans text-ink antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgb(var(--accent2) / 0.14), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgb(var(--violet) / 0.12), transparent 60%),
+    radial-gradient(800px 800px at 50% 120%, rgb(var(--accent) / 0.08), transparent 60%);
+  background-attachment: fixed;
+}
+
+.dark body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 72% 12%, rgb(255 255 255 / 0.4), transparent 60%),
+    radial-gradient(1px 1px at 42% 62%, rgb(255 255 255 / 0.35), transparent 60%),
+    radial-gradient(1px 1px at 88% 72%, rgb(255 255 255 / 0.4), transparent 60%),
+    radial-gradient(1px 1px at 22% 82%, rgb(255 255 255 / 0.3), transparent 60%),
+    radial-gradient(1px 1px at 58% 32%, rgb(255 255 255 / 0.3), transparent 60%);
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-line/60 bg-panel/70 backdrop-blur-xl;
+    box-shadow: 0 10px 40px -20px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-bg2/60 px-2.5 py-1 text-xs text-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line/70 bg-bg2/70 px-3 py-2 text-sm font-medium text-ink transition hover:border-accent/70 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60;
+  }
+  .btn-active {
+    @apply border-accent/80 bg-accent/15 text-accent;
+  }
+  .h-section {
+    @apply font-display text-lg font-semibold tracking-tight text-ink;
+  }
+  .kv-row {
+    @apply flex items-baseline justify-between gap-4 border-b border-line/40 py-2 text-sm last:border-0;
+  }
+}
+
+.no-anim *,
+.no-anim *::before,
+.no-anim *::after {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
+/* Davriy jadval panjarasi */
+.pt-grid {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
+  grid-template-rows: repeat(7, auto) 14px repeat(2, auto);
+  gap: 4px;
+  min-width: 1060px;
+}
+
+.katex {
+  font-size: 1.05em;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.3);
+}
